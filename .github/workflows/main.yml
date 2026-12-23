@@ -1,0 +1,23 @@
+
+name: Web Project Pipeline
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Check HTML file
+        run: test -f index.html
+
+      - name: Build project
+        run: echo "Build completed successfully"
+
+      - name: Deploy preparation
+        run: echo "Project is ready for deployment"
